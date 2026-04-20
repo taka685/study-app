@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>学習同期アプリ Pro v3</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div id="clock">00:00:00</div>
+    </header>
+
+    <div class="container">
+        <section id="top-page">
+            <h1>メインメニュー</h1>
+            <button class="menu-btn main-blue" onclick="showPage('word-menu')">単語帳機能</button>
+            <button class="menu-btn main-green" onclick="showPage('note-menu')">参考書機能</button>
+        </section>
+
+        <section id="word-menu" style="display:none;">
+            <h1>単語帳</h1>
+            <button class="menu-btn sub-blue" onclick="showPage('word-register')">単語を登録</button>
+            <button class="menu-btn sub-blue" onclick="startStudy()">勉強を開始</button>
+            <button class="back-btn" onclick="showPage('top-page')">← 戻る</button>
+        </section>
+
+        <section id="word-register" style="display:none;">
+            <h2>単語登録</h2>
+            <div class="input-group">
+                <input type="text" id="reg-question" placeholder="問題を入力" autocomplete="off">
+                <input type="text" id="reg-answer" placeholder="答えを入力" autocomplete="off">
+            </div>
+            <button class="save-btn word-save-btn" onclick="submitNewWord()">スプレッドシートへ送信</button>
+            <p id="reg-status" class="status-msg"></p>
+            <button class="back-btn" onclick="showPage('word-menu')">戻る</button>
+        </section>
+
+        <section id="flashcard-play" style="display:none;">
+            <h2>勉強中</h2>
+            <div id="card-display" class="card" onclick="flipCard()">
+                <p id="card-text">読み込み中...</p>
+            </div>
+            <button class="next-btn" onclick="nextCard()">次の単語へ</button>
+            <button class="back-btn" onclick="showPage('word-menu')">中断</button>
+        </section>
+
+        <section id="note-menu" style="display:none;">
+            <h1>参考書</h1>
+            <button class="menu-btn sub-green" onclick="openNoteEditor()">新しく作成する</button>
+            <button class="menu-btn sub-green" onclick="loadNoteList()">過去の参考書を編集・閲覧</button>
+            <button class="back-btn" onclick="showPage('top-page')">← 戻る</button>
+        </section>
+
+        <section id="note-list-page" style="display:none;">
+            <h2>参考書一覧</h2>
+            <div id="note-list-container"></div>
+            <button class="back-btn" onclick="showPage('note-menu')">戻る</button>
+        </section>
+
+        <section id="note-edit" style="display:none;">
+            <h2 id="edit-title">新規作成</h2>
+            <input type="text" id="note-title-input" placeholder="タイトル（例：建築構造 第1回）">
+            <textarea id="note-body-input" placeholder="内容を入力してください..."></textarea>
+            <button class="save-btn note-save-btn" onclick="saveNoteToServer()">スプレッドシートへ保存</button>
+            <p id="note-status" class="status-msg"></p>
+            <button class="back-btn" onclick="showPage('note-menu')">キャンセル</button>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
